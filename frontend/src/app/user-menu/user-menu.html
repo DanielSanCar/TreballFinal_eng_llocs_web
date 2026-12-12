@@ -1,0 +1,6 @@
+@if (auth.user()) {
+    <span class="name">{{ auth.user()?.name }}</span>
+    <button type="button" (click)="auth.logout()">Salir</button>
+} @else {
+    <a routerLink="/login">Entrar</a>
+}

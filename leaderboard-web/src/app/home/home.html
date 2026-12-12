@@ -1,0 +1,15 @@
+<section class="hero">
+    <h1>Enginyeria de Llocs web</h1>
+    <p>Esquiva, salta y escala hasta lo más alto del ranking. ¿Podrás superar al resto de jugadores?</p>
+    <a class="cta" routerLink="/leaderboard">Ver el ranking</a>
+</section>
+
+@if (stats(); as s) {
+    <section class="stats">
+        <div class="stat"><span class="value">{{ s.totalPlayers }}</span><span class="label">Jugadores</span></div>
+        <div class="stat"><span class="value">{{ s.totalGames }}</span><span class="label">Partidas jugadas</span></div>
+        <div class="stat"><span class="value">{{ s.topScore }}</span><span class="label">Récord</span></div>
+        <div class="stat"><span class="value">{{ s.avgScore }}</span><span class="label">Puntuación media</span></div>
+        <div class="stat"><span class="value">{{ s.gamesLast24h }}</span><span class="label">Partidas en 24 h</span></div>
+    </section>
+}

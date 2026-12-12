@@ -1,0 +1,16 @@
+<h2>Ranking global</h2>
+<p class="hint">Se actualiza solo cada 5 segundos.</p>
+
+@if (error()) {
+    <p class="error">No se ha podido cargar el ranking. Reintentando...</p>
+}
+
+<div class="table">
+    @for (entry of entries(); track entry.playerId) {
+        <app-leaderboard-item [entry]="entry" />
+    } @empty {
+        @if (!error()) {
+            <p class="loading">Cargando ranking...</p>
+        }
+    }
+</div>

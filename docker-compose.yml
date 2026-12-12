@@ -1,0 +1,36 @@
+# Todo el proyecto con un solo comando:  docker compose up -d --build
+# Web: http://localhost:8080
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo-leaderboard
+    ports:
+      - "27017:27017" # para poder seguir conectando con Compass
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    environment:
+      # Dentro de la red de Docker, la base de datos se llama "mongo" (el nombre del servicio)
+      MONGODB_URI: mongodb://mongo:27017/leaderboard
+      PORT: 3000
+      CORS_ORIGIN: http://localhost:8080
+      # Viene del archivo .env de esta misma carpeta (ver .env.example)
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en el archivo .env de la raíz}
+      JWT_EXPIRES_IN: 7d
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  web:
+    build: ./leaderboard-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
