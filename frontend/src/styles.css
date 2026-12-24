@@ -1,5 +1,0 @@
-/* Estilos globales: solo lo mínimo. El resto va en el CSS de cada componente. */
-body {
-  margin: 0;
-  background: #0f1220; /* mismo color que --bg para que no se vea un parpadeo blanco */
-}
